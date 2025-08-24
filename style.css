@@ -1,0 +1,441 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  height: 100vh;
+  background: linear-gradient(to bottom, #87ceeb 0%, #98fb98 100%);
+  animation: dayNightCycle 22s linear infinite;
+}
+
+@keyframes dayNightCycle {
+  0% {
+    background: linear-gradient(to bottom, #87ceeb 0%, #98fb98 100%);
+  }
+
+  /* Dawn */
+  25% {
+    background: linear-gradient(to bottom, #87ceeb 0%, #90ee90 100%);
+  }
+
+  /* Day */
+  50% {
+    background: linear-gradient(to bottom, #ffd700 0%, #ffa500 100%);
+  }
+
+  /* Sunset */
+  75% {
+    background: linear-gradient(to bottom, #191970 0%, #000080 100%);
+  }
+
+  /* Night */
+  100% {
+    background: linear-gradient(to bottom, #87ceeb 0%, #98fb98 100%);
+  }
+
+  /* Dawn again */
+}
+
+.sky-elements {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.sun {
+  width: 8rem;
+  height: 8rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffd700 0%, #ffa500 100%);
+  position: absolute;
+  top: 80%;
+  left: -10%;
+  animation: sunMovement 22s linear infinite;
+  box-shadow: 0 0 50px rgba(255, 215, 0, 0.8);
+}
+
+@keyframes sunMovement {
+  0% {
+    top: 80%;
+    left: -10%;
+    opacity: 0.3;
+  }
+
+  25% {
+    top: 20%;
+    left: 25%;
+    opacity: 1;
+  }
+
+  50% {
+    top: 10%;
+    left: 50%;
+    opacity: 1;
+  }
+
+  75% {
+    top: 20%;
+    left: 75%;
+    opacity: 0;
+  }
+
+  100% {
+    top: 80%;
+    left: 110%;
+    opacity: 0;
+  }
+}
+
+.moon {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #f5f5dc 0%, #e6e6fa 100%);
+  position: absolute;
+  top: 15%;
+  right: 20%;
+  opacity: 0;
+  animation: moonCycle 23s linear infinite;
+  box-shadow: 0 0 30px rgba(245, 245, 220, 0.6);
+}
+
+@keyframes moonCycle {
+  0% {
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation: starTwinkle 20s linear infinite;
+}
+
+@keyframes starTwinkle {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+.star:nth-child(1) {
+  top: 10%;
+  left: 15%;
+  animation-delay: 0s;
+}
+
+.star:nth-child(2) {
+  top: 20%;
+  left: 25%;
+  animation-delay: 0.3s;
+}
+
+.star:nth-child(3) {
+  top: 15%;
+  left: 35%;
+  animation-delay: 0.6s;
+}
+
+.star:nth-child(4) {
+  top: 25%;
+  left: 45%;
+  animation-delay: 0.9s;
+}
+
+.star:nth-child(5) {
+  top: 12%;
+  left: 55%;
+  animation-delay: 1.2s;
+}
+
+.star:nth-child(6) {
+  top: 18%;
+  left: 65%;
+  animation-delay: 1.5s;
+}
+
+.star:nth-child(7) {
+  top: 22%;
+  left: 75%;
+  animation-delay: 1.8s;
+}
+
+.star:nth-child(8) {
+  top: 8%;
+  left: 85%;
+  animation-delay: 2.1s;
+}
+
+.star:nth-child(9) {
+  top: 30%;
+  left: 20%;
+  animation-delay: 0.5s;
+}
+
+.star:nth-child(10) {
+  top: 35%;
+  left: 60%;
+  animation-delay: 1s;
+}
+
+.windmill {
+  position: relative;
+  z-index: 10;
+  top: 25rem;
+}
+
+.windmill1 {
+  left: 30rem;
+}
+
+.windmill2 {
+  left: 83rem;
+}
+
+.center {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: rgb(150, 160, 169);
+  position: relative;
+  z-index: 22;
+}
+
+.fan1,
+.fan2,
+.fan3 {
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 20rem solid #555;
+  position: absolute;
+}
+
+.fan1 {
+  transform: rotate(90deg);
+  top: -8.5rem;
+  left: -10rem;
+}
+
+.fan2 {
+  transform: rotate(200deg);
+  top: -19rem;
+  left: 4.8rem;
+}
+
+.fan3 {
+  transform: rotate(-35deg);
+  top: 0;
+  left: 7rem;
+}
+
+.stand {
+  width: 0;
+  height: 0;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-top: 22rem solid #555;
+  position: absolute;
+  top: 5px;
+  z-index: -1;
+  transform: rotate(180deg);
+}
+
+.rotating {
+  animation: spin 3s linear infinite;
+  position: fixed;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.clouds {
+  position: relative;
+  animation: moving 15s linear infinite;
+  z-index: 5;
+  opacity: 0.8;
+}
+
+@keyframes moving {
+  from {
+    left: -20%;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+.cloud1,
+.cloud2,
+.cloud3,
+.cloud4,
+.cloud5 {
+  position: relative;
+}
+
+.cloud1 {
+  left: 25%;
+  top: 0.5rem;
+}
+
+.cloud2 {
+  top: 4rem;
+  left: 45%;
+}
+
+.cloud3 {
+  top: 1.5rem;
+  left: -17%;
+}
+
+.cloud4 {
+  left: -35%;
+}
+
+.cloud5 {
+  left: -25%;
+}
+
+.cloud6 {
+  width: 10rem;
+  height: 3rem;
+  top: 5rem;
+  right: 22rem;
+  position: absolute;
+  border-radius: 2rem;
+  background: radial-gradient(#69c3e2);
+}
+
+.cloud6::after,
+.cloud6::before {
+  content: "";
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  position: absolute;
+  background-color: #69c3e2;
+}
+
+.cloud6::after {
+  top: -2.8rem;
+  left: -0.4rem;
+  width: 5rem;
+  height: 5rem;
+}
+
+.cloud6::before {
+  top: -4rem;
+  left: 4.5rem;
+}
+
+.circle1,
+.circle2,
+.circle3,
+.circle4,
+.circle5 {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  position: absolute;
+  display: inline-block;
+  background-color: #69c3e2;
+}
+
+.circle1 {
+  top: 1rem;
+  left: 1rem;
+}
+
+.circle2 {
+  top: 1rem;
+  left: 4rem;
+}
+
+.circle3 {
+  top: 3rem;
+  left: -1rem;
+}
+
+.circle4 {
+  top: 2.7rem;
+  left: 2rem;
+}
+
+.circle5 {
+  top: 3rem;
+  left: 5.4rem;
+}
+
+.ground {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  background: linear-gradient(to bottom, #90ee90 0%, #228b22 100%);
+  z-index: -1;
+}
